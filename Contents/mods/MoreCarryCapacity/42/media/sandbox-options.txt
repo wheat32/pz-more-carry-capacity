@@ -1,0 +1,21 @@
+VERSION = 1,
+
+option MoreCarryCapacity.BaseCarryWeight
+{
+	type = integer,
+	min = 10,
+	max = 40,
+	default = 25,
+	page = MoreCarryCapacity,
+	translation = MoreCarryCapacity_BaseCarryWeight,
+}
+
+option MoreCarryCapacity.HardLimitMultiplier
+{
+	type = double,
+	min = 1.0,
+	max = 2.5,
+	default = 2.0,
+	page = MoreCarryCapacity,
+	translation = MoreCarryCapacity_HardLimitMultiplier,
+}

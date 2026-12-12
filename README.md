@@ -1,0 +1,71 @@
+# More Carry Capacity
+
+A Project Zomboid (Build 42) mod that raises how much you can carry without taking encumbrance out of the game.
+
+Instead of one flat number, it raises the base the game builds your carry capacity from. Strength, the Strength traits, hunger, thirst, illness and injuries all still change your capacity, and your hard limit grows with it. You can still end up with a Heavy Load.
+
+## How vanilla works
+
+```
+carry capacity = floor( floor(8 × Strength multiplier) − condition penalties ) × Strength trait multiplier
+```
+
+- **Strength multiplier:** 0.8 at level 0 up to 2.5 at level 10.
+- **Strength trait multiplier:** Weak ×0.75, Feeble ×0.9, Stout ×1.25, Strong ×1.5.
+- **Condition penalties:** up to −2 each for hunger and thirst, up to −3 each for illness and injuries, and −1 for bleeding.
+- **Hard limit:** your inventory holds at most 50, whatever your capacity is.
+- **Heavy Load moodle:** stage 1 starts when you carry more than your capacity, and each further stage at 125%, 150% and 175%.
+
+## What this mod changes
+
+- **Base carry weight:** the 8 becomes a sandbox option (default **25**). Everything else in the formula stays.
+- **Hard limit:** your healthy carry capacity times a sandbox multiplier (default **2×**), not a flat 50. With 2× the Heavy Load stages get even bands and stop just before the hard limit. Hunger and injuries lower your capacity but not your hard limit.
+- **Strength XP from carrying:** vanilla gives a chance of Strength XP while you move carrying more than 50% of your capacity. The mod lowers that to **25 weight or 50%, whichever is lower**, so a bigger capacity doesn't make Strength harder to train.
+- **Strength trait multiplier:** vanilla only refreshes it when the character loads, so a Strength level-up that swaps Feeble for Stout waited for a reload. The mod applies it right away.
+
+## At the default settings
+
+Healthy character whose Strength trait matches their Strength level:
+
+| Strength | Trait | Vanilla capacity | Vanilla hard limit | Mod capacity | Mod hard limit |
+|---|---|---|---|---|---|
+| 0 | Weak | 4 | 50 | 15 | 30 |
+| 1 | Weak | 5 | 50 | 16 | 32 |
+| 2 | Feeble | 7 | 50 | 23 | 46 |
+| 3 | Feeble | 8 | 50 | 27 | 54 |
+| 4 | Feeble | 9 | 50 | 31 | 62 |
+| 5 | none | 12 | 50 | 39 | 78 |
+| 6 | Stout | 17 | 50 | 53 | 100 (106) |
+| 7 | Stout | 18 | 50 | 60 | 100 (120) |
+| 8 | Stout | 20 | 50 | 65 | 100 (130) |
+| 9 | Strong | 27 | 50 | 84 | 100 (168) |
+| 10 | Strong | 30 | 50 | 93 | 100 (186) |
+
+The game caps a character's inventory at **100** (`ItemContainer.getCapacity()`), and on a server it checks item transfers against that cap in Java. A Lua mod can't lift it, so a hard limit above 100 is cut to 100. The number in brackets is what the multiplier would give without the cap.
+
+## Sandbox options
+
+On the **More Carry Capacity** page:
+
+| Option | Range | Default |
+|---|---|---|
+| Base Carry Weight | 10–40 | 25 |
+| Hard Limit Multiplier | 1.0–2.5 | 2.0 |
+
+## Install
+
+Copy or symlink `Contents/mods/MoreCarryCapacity` into `~/Zomboid/mods/`, then enable **More Carry Capacity** in the Mods menu.
+
+```bash
+ln -s "$PWD/Contents/mods/MoreCarryCapacity" ~/Zomboid/mods/MoreCarryCapacity
+```
+
+Disable any other carry capacity mod first.
+
+## Notes
+
+- Nothing the mod changes is saved in your save file. The game resets the base to 8 and the inventory limit to 50 every time a character loads, and the mod sets them again. Removing the mod returns a save to vanilla.
+- The game does this math in 32-bit floats, and the mod rounds the same way, so its hard limit always matches the capacity the game shows.
+- On a dedicated server the mod also sets each online player's hard limit on the server, since the server checks item transfers against it.
+- The mod id `MoreCarryCapacity` only uses letters, so it meets the mod id rules that 42.23 introduces for ModStorage. The mod doesn't use ModStorage: sandbox options are saved with the world.
+- Checked against the game code of Build 42.22.

@@ -1,0 +1,7 @@
+{
+    "Sandbox_MoreCarryCapacity": "More Carry Capacity",
+    "Sandbox_MoreCarryCapacity_BaseCarryWeight": "Base Carry Weight",
+    "Sandbox_MoreCarryCapacity_BaseCarryWeight_tooltip": "Replaces the vanilla base of 8. Your carry capacity is this base times your Strength multiplier (0.8 at level 0 to 2.5 at level 10), minus penalties for hunger, thirst, illness and injuries, times your Strength trait multiplier. At 25, an average Strength 5 character can carry 39 before becoming encumbered.",
+    "Sandbox_MoreCarryCapacity_HardLimitMultiplier": "Hard Limit Multiplier",
+    "Sandbox_MoreCarryCapacity_HardLimitMultiplier_tooltip": "Your hard limit (the most your inventory can hold) is your carry capacity while healthy times this value. Hunger and injuries lower your carry capacity but not your hard limit. The game never allows more than 100 in a character's inventory."
+}
