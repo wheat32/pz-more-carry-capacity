@@ -19,3 +19,11 @@ option MoreCarryCapacity.HardLimitMultiplier
 	page = MoreCarryCapacity,
 	translation = MoreCarryCapacity_HardLimitMultiplier,
 }
+
+option MoreCarryCapacity.WeightlessKeys
+{
+	type = boolean,
+	default = false,
+	page = MoreCarryCapacity,
+	translation = MoreCarryCapacity_WeightlessKeys,
+}

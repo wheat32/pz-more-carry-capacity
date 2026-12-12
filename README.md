@@ -22,6 +22,7 @@ carry capacity = floor( floor(8 × Strength multiplier) − condition penalties 
 - **Hard limit:** your healthy carry capacity times a sandbox multiplier (default **2×**), not a flat 50. With 2× the Heavy Load stages get even bands and stop just before the hard limit. Hunger and injuries lower your capacity but not your hard limit.
 - **Strength XP from carrying:** vanilla gives a chance of Strength XP while you move carrying more than 50% of your capacity. The mod lowers that to **25 weight or 50%, whichever is lower**, so a bigger capacity doesn't make Strength harder to train.
 - **Strength trait multiplier:** vanilla only refreshes it when the character loads, so a Strength level-up that swaps Feeble for Stout waited for a reload. The mod applies it right away.
+- **Weightless keys (optional, off by default):** keys and key rings weigh nothing anywhere: in your inventory, in bags, in storage or on the floor. That covers the four vanilla keys (`Key1`, `Key_Blank`, `KeyPadlock`, `CarKey`), all 29 vanilla key rings and any modded item of the key type or with the key ring tag. Padlocks are filed under the key item type too, but they keep their weight.
 
 ## At the default settings
 
@@ -51,6 +52,9 @@ On the **More Carry Capacity** page:
 |---|---|---|
 | Base Carry Weight | 10–40 | 25 |
 | Hard Limit Multiplier | 1.0–2.5 | 2.0 |
+| Weightless Keys | on/off | off |
+
+Weightless Keys takes effect the next time the save is loaded. The other options apply right away.
 
 ## Install
 
@@ -65,6 +69,7 @@ Disable any other carry capacity mod first.
 ## Notes
 
 - Nothing the mod changes is saved in your save file. The game resets the base to 8 and the inventory limit to 50 every time a character loads, and the mod sets them again. Removing the mod returns a save to vanilla.
+- Weightless Keys sets the weight in the key and key ring item scripts while the world loads, after the save's sandbox options are read and before any item loads. An item's weight isn't saved with it, so this reaches keys already in your save. Leaving a game reloads all item scripts, so another save that has the option off gets normal key weights.
 - The game does this math in 32-bit floats, and the mod rounds the same way, so its hard limit always matches the capacity the game shows.
 - On a dedicated server the mod also sets each online player's hard limit on the server, since the server checks item transfers against it.
 - The mod id `MoreCarryCapacity` only uses letters, so it meets the mod id rules that 42.23 introduces for ModStorage. The mod doesn't use ModStorage: sandbox options are saved with the world.
