@@ -73,4 +73,5 @@ Disable any other carry capacity mod first.
 - The game does this math in 32-bit floats, and the mod rounds the same way, so its hard limit always matches the capacity the game shows.
 - On a dedicated server the mod also sets each online player's hard limit on the server, since the server checks item transfers against it.
 - The mod id `MoreCarryCapacity` only uses letters, so it meets the mod id rules that 42.23 introduces for ModStorage. The mod doesn't use ModStorage: sandbox options are saved with the world.
+- The icon is drawn in `art/icon.svg`. `art/render.sh` renders it to `preview.png` (Steam Workshop, 512×512), `poster.png` (Mods menu, 256×256) and `icon.png` (mod list, 64×64). `workshop.txt` holds the Workshop title, description and tags.
 - Checked against the game code of Build 42.22.

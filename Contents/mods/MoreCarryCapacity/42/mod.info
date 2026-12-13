@@ -1,6 +1,8 @@
 name=More Carry Capacity
 id=MoreCarryCapacity
 author=Nick
+poster=poster.png
+icon=icon.png
 description=Raises the base carry weight (default 25 instead of 8) while keeping Strength, traits, hunger, thirst, illness and injuries in the formula, so you still get encumbered. Your hard carrying limit becomes a multiple of your carry capacity instead of a flat 50. Both values are sandbox options. An optional sandbox setting, off by default, makes keys and key rings weightless.
 modversion=1.0.0
 versionMin=42.0
